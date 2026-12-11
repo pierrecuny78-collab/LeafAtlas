@@ -18,6 +18,7 @@ private val atlas = listOf(
  Entry("Asie","Continents","Régions, pays, capitales et grands ensembles physiques."),
  Entry("Europe","Continents","Pays, capitales, frontières et régions."),
  Entry("Océanie","Continents","Australie, Nouvelle-Zélande et archipels du Pacifique."),
+ Entry("Antarctique","Continents","Continent polaire austral, couvert en grande partie de glace et sans population permanente."),
  Entry("Océans","Géographie physique","Pacifique, Atlantique, Indien, Arctique et Austral."),
  Entry("Reliefs","Géographie physique","Montagnes, plaines, plateaux et grandes chaînes."),
  Entry("Climats","Géographie physique","Zones climatiques, saisons et facteurs géographiques."),
