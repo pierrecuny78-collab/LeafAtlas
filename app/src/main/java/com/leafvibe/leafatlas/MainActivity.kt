@@ -22,7 +22,14 @@ private val atlas = listOf(
  Entry("Océans","Géographie physique","Pacifique, Atlantique, Indien, Arctique et Austral."),
  Entry("Reliefs","Géographie physique","Montagnes, plaines, plateaux et grandes chaînes."),
  Entry("Climats","Géographie physique","Zones climatiques, saisons et facteurs géographiques."),
- Entry("Capitales","Repères","Capitales nationales et localisation à apprendre."),\n Entry("France","Pays","Europe occidentale • capitale : Paris • territoire métropolitain et outre-mer."),\n Entry("Allemagne","Pays","Europe centrale • capitale : Berlin • pays fédéral."),\n Entry("Italie","Pays","Europe méridionale • capitale : Rome • péninsule méditerranéenne."),\n Entry("Japon","Pays","Asie orientale • capitale : Tokyo • archipel du Pacifique."),\n Entry("Brésil","Pays","Amérique du Sud • capitale : Brasília • grand pays lusophone."),\n Entry("Canada","Pays","Amérique du Nord • capitale : Ottawa • deux langues officielles au niveau fédéral."),\n Entry("Égypte","Pays","Afrique du Nord-Est • capitale : Le Caire • vallée du Nil.")
+ Entry("Capitales","Repères","Capitales nationales et localisation à apprendre."),
+ Entry("France","Pays","Europe occidentale • capitale : Paris • territoire métropolitain et outre-mer."),
+ Entry("Allemagne","Pays","Europe centrale • capitale : Berlin • pays fédéral."),
+ Entry("Italie","Pays","Europe méridionale • capitale : Rome • péninsule méditerranéenne."),
+ Entry("Japon","Pays","Asie orientale • capitale : Tokyo • archipel du Pacifique."),
+ Entry("Brésil","Pays","Amérique du Sud • capitale : Brasília • grand pays lusophone."),
+ Entry("Canada","Pays","Amérique du Nord • capitale : Ottawa • deux langues officielles au niveau fédéral."),
+ Entry("Égypte","Pays","Afrique du Nord-Est • capitale : Le Caire • vallée du Nil.")
 )
 class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{AtlasHome()}}}
 @OptIn(ExperimentalMaterial3Api::class)
