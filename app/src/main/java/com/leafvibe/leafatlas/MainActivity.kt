@@ -42,8 +42,7 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
  item{Text("Le monde à explorer",style=MaterialTheme.typography.headlineSmall);Text("Repères géographiques, continents et connaissances du monde. Bibliothèque de départ utilisable hors connexion.",style=MaterialTheme.typography.bodyMedium)}
  item{Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("Explorer","Favoris","Quiz").forEach{FilterChip(selected=tab==it,onClick={tab=it},label={Text(it)})}}}
- if(tab=="Quiz"){item{val questions=listOf(Triple("Combien de continents sont présentés ?","7",listOf("5","6","7")),Triple("Quelle est la capitale de la France ?","Paris",listOf("Lyon","Paris","Marseille")),Triple("Quel océan est le plus vaste ?","Pacifique",listOf("Atlantique","Indien","Pacifique")),Triple("Sur quel continent se trouve le Brésil ?","Amérique du Sud",listOf("Afrique","Amérique du Sud","Asie")),Triple("Quelle est la capitale du Japon ?","Tokyo",listOf("Kyoto","Tokyo","Osaka")));var index by remember{mutableStateOf(0)};var score by remember{mutableStateOf(0)};var answer by remember{mutableStateOf("")};Column(verticalArrangement=Arrangement.spacedBy(10.dp)){Text("Quiz géographique",style=MaterialTheme.typography.titleLarge);if(index<questions.size){val q=questions[index];Text("Question ${index+1} / ${questions.size}");Text(q.first);q.third.forEach{choice->Row{RadioButton(selected=answer==choice,onClick={answer=choice});Text(choice,Modifier.padding(top=12.dp))}};if(answer.isNotEmpty()){Text(if(answer==q.second)"Bonne réponse !" else "Réponse attendue : ${q.second}");Button(onClick={val total=score+(if(answer==q.second)1 else 0);if(index==questions.lastIndex)prefs.edit().putInt("best_quiz",maxOf(prefs.getInt("best_quiz",0),total)).apply();score=total;answer="";index++}){Text(if(index==questions.lastIndex)"Voir le résultat" else "Question suivante")}}}else{Text("Résultat : $score / ${questions.size}",style=MaterialTheme.typography.headlineSmall);Text("Meilleur score : ${prefs.getInt("best_quiz",0)} / ${questions.size}");Button(onClick={index=0;score=0;answer=""}){Text("Recommencer")}}}}}}
- else{
+ if(tab=="Quiz"){item{QuizPanel("Quiz géographique",listOf(QuizQuestion("Combien de continents sont présentés ?","7",listOf("5","6","7")),QuizQuestion("Quelle est la capitale de la France ?","Paris",listOf("Lyon","Paris","Marseille")),QuizQuestion("Quel océan est le plus vaste ?","Pacifique",listOf("Atlantique","Indien","Pacifique")),QuizQuestion("Sur quel continent se trouve le Brésil ?","Amérique du Sud",listOf("Afrique","Amérique du Sud","Asie")),QuizQuestion("Quelle est la capitale du Japon ?","Tokyo",listOf("Kyoto","Tokyo","Osaka"))),prefs)}} else{
  item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),label={Text("Rechercher un lieu ou une notion")},singleLine=true)}
  item{androidx.compose.foundation.lazy.LazyRow(horizontalArrangement=Arrangement.spacedBy(6.dp)){items(sections){s->FilterChip(selected=section==s,onClick={section=s},label={Text(s)})}}}
  val shown=if(tab=="Favoris")filtered.filter{favorites.contains(it.title)} else filtered
@@ -53,4 +52,43 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  selected?.let{entry->item{ElevatedCard{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text(entry.title,style=MaterialTheme.typography.titleLarge);Text(entry.section,style=MaterialTheme.typography.labelMedium);Text(entry.detail);Text("À enrichir : carte interactive, pays associés, capitale, population, drapeau, sources et quiz dédiés.");OutlinedButton(onClick={selected=null}){Text("Fermer la fiche")}}}}}
  }
  }}
+}
+
+
+private data class QuizQuestion(val prompt:String,val answer:String,val choices:List<String>)
+@Composable
+private fun QuizPanel(title:String,questions:List<QuizQuestion>,prefs:android.content.SharedPreferences){
+ var index by remember{mutableStateOf(0)}
+ var score by remember{mutableStateOf(0)}
+ var selected by remember{mutableStateOf("")}
+ Column(verticalArrangement=Arrangement.spacedBy(10.dp)){
+  Text(title,style=MaterialTheme.typography.titleLarge)
+  if(index<questions.size){
+   val question=questions[index]
+   Text("Question ${index+1} / ${questions.size}")
+   Text(question.prompt)
+   question.choices.forEach{choice->
+    Row{
+     RadioButton(selected=selected==choice,onClick={selected=choice})
+     Text(choice,Modifier.padding(top=12.dp))
+    }
+   }
+   if(selected.isNotEmpty()){
+    Text(if(selected==question.answer)"Bonne réponse !" else "Réponse attendue : ${question.answer}")
+    Button(onClick={
+     val updated=score+(if(selected==question.answer)1 else 0)
+     score=updated
+     prefs.edit().putInt("best_quiz",maxOf(prefs.getInt("best_quiz",0),updated)).apply()
+     selected=""
+     index++
+    }){
+     Text(if(index==questions.lastIndex)"Voir le résultat" else "Question suivante")
+    }
+   }
+  }else{
+   Text("Résultat : $score / ${questions.size}",style=MaterialTheme.typography.headlineSmall)
+   Text("Meilleur score : ${prefs.getInt("best_quiz",0)} / ${questions.size}")
+   Button(onClick={index=0;score=0;selected=""}){Text("Recommencer")}
+  }
+ }
 }
