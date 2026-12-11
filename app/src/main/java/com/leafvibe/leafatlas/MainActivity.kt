@@ -26,7 +26,7 @@ private val atlas = listOf(
 class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);setContent{AtlasHome()}}}
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable private fun AtlasHome(){
- var query by remember{mutableStateOf("")}; var section by remember{mutableStateOf("Tout")}; var selected by remember{mutableStateOf<Entry?>(null)}; var favorites by remember{mutableStateOf(setOf<String>())}; var tab by remember{mutableStateOf("Explorer")}
+ var query by remember{mutableStateOf("")}; var section by remember{mutableStateOf("Tout")}; var selected by remember{mutableStateOf<Entry?>(null)}; val context=androidx.compose.ui.platform.LocalContext.current; val prefs=remember{context.getSharedPreferences("leaf_atlas",0)}; var favorites by remember{mutableStateOf(prefs.getStringSet("favorites", emptySet())?.toSet()?: emptySet())}; var tab by remember{mutableStateOf("Explorer")}
  val sections=listOf("Tout","Continents","Géographie physique","Repères")
  val filtered=atlas.filter{(section=="Tout"||it.section==section)&&(it.title.contains(query,true)||it.detail.contains(query,true))}
  MaterialTheme(colorScheme=lightColorScheme(primary=androidx.compose.ui.graphics.Color(0xFF287C63))){
@@ -39,7 +39,7 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  item{OutlinedTextField(query,{query=it},Modifier.fillMaxWidth(),label={Text("Rechercher un lieu ou une notion")},singleLine=true)}
  item{Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){sections.forEach{FilterChip(selected=section==it,onClick={section=it},label={Text(it)})}}}
  val shown=if(tab=="Favoris")filtered.filter{favorites.contains(it.title)} else filtered
- items(shown){entry->ElevatedCard(onClick={selected=entry},modifier=Modifier.fillMaxWidth()){Row(Modifier.padding(14.dp),horizontalArrangement=Arrangement.SpaceBetween){Column(Modifier.weight(1f)){Text(entry.title,style=MaterialTheme.typography.titleMedium);Text(entry.section,style=MaterialTheme.typography.labelMedium);Text(entry.detail,style=MaterialTheme.typography.bodySmall)};TextButton(onClick={favorites=if(favorites.contains(entry.title))favorites-entry.title else favorites+entry.title}){Text(if(favorites.contains(entry.title))"★" else "☆")}}}}
+ items(shown){entry->ElevatedCard(onClick={selected=entry},modifier=Modifier.fillMaxWidth()){Row(Modifier.padding(14.dp),horizontalArrangement=Arrangement.SpaceBetween){Column(Modifier.weight(1f)){Text(entry.title,style=MaterialTheme.typography.titleMedium);Text(entry.section,style=MaterialTheme.typography.labelMedium);Text(entry.detail,style=MaterialTheme.typography.bodySmall)};TextButton(onClick={favorites=if(favorites.contains(entry.title))favorites-entry.title else favorites+entry.title; prefs.edit().putStringSet("favorites",favorites).apply()}){Text(if(favorites.contains(entry.title))"★" else "☆")}}}}
  if(shown.isEmpty())item{Text("Aucun résultat. Essaie un autre terme ou retire le filtre.")}
  }
  selected?.let{entry->item{ElevatedCard{Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){Text(entry.title,style=MaterialTheme.typography.titleLarge);Text(entry.section,style=MaterialTheme.typography.labelMedium);Text(entry.detail);Text("À enrichir : carte interactive, pays associés, capitale, population, drapeau, sources et quiz dédiés.");OutlinedButton(onClick={selected=null}){Text("Fermer la fiche")}}}}}
