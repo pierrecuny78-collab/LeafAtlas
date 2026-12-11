@@ -30,7 +30,7 @@ class MainActivity:ComponentActivity(){override fun onCreate(savedInstanceState:
  val sections=listOf("Tout","Continents","Géographie physique","Repères")
  val filtered=atlas.filter{(section=="Tout"||it.section==section)&&(it.title.contains(query,true)||it.detail.contains(query,true))}
  MaterialTheme(colorScheme=lightColorScheme(primary=androidx.compose.ui.graphics.Color(0xFF287C63))){
- Scaffold(topBar={TopAppBar(title={Text("LeafAtlas")},subtitle={Text("LeafWorld • Atlas mondial")})}){padding->
+ Scaffold(topBar={TopAppBar(title={Column { Text("LeafAtlas"); Text("LeafWorld • Atlas mondial", style=MaterialTheme.typography.labelSmall) }})}){padding->
  LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
  item{Text("Le monde à explorer",style=MaterialTheme.typography.headlineSmall);Text("Repères géographiques, continents et connaissances du monde. Bibliothèque de départ utilisable hors connexion.",style=MaterialTheme.typography.bodyMedium)}
  item{Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){listOf("Explorer","Favoris","Quiz").forEach{FilterChip(selected=tab==it,onClick={tab=it},label={Text(it)})}}}
